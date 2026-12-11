@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* 画面全体：うすい空色の背景、日本語が読みやすい文字 */
+body {
+  background: #eef6fb;
+  color: #1e293b;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 16px;
+}
