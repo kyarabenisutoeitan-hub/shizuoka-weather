@@ -1,9 +1,11 @@
-// 画面とサーバーの両方で使う「天気のデータの形」
+﻿// 画面とサーバーの両方で使う「天気のデータの形」
 
 // 3時間ごとの予報
 export type HourForecast = {
   time: string; // 例 "15:00"
   temp: number; // 気温（℃）
+  feelsLike: number; // 体感温度（℃）
+  wind: number; // 風の強さ（m/秒）
   description: string; // 例 "小雨"
   icon: string; // OpenWeatherMap のアイコン番号（例 "10d"）
   pop: number; // 降水確率（%）

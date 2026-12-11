@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 // 天気アプリの画面：場所を選ぶ → /api/weather から受け取る → カレンダーで選んだ日の予報を出す
 import { useEffect, useRef, useState } from "react";
+import ActivityAdvice from "./ActivityAdvice";
 import Calendar from "./Calendar";
 import type { WeatherResult } from "@/lib/types";
 import { dateLabel, weatherEmoji } from "@/lib/format";
@@ -250,6 +251,8 @@ export default function WeatherApp() {
               </div>
             )}
           </section>
+
+          <ActivityAdvice day={day} current={isToday ? data.current : null} />
 
           <Calendar days={data.days} today={data.today} selected={day.date} onSelect={setSelected} />
         </div>

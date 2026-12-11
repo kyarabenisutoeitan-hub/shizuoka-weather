@@ -23,7 +23,8 @@ type OwmCurrent = {
 };
 type OwmForecastItem = {
   dt: number;
-  main: { temp: number; humidity: number };
+  main: { temp: number; feels_like: number; humidity: number };
+  wind: { speed: number };
   weather: OwmWeather[];
   pop: number;
 };
@@ -110,6 +111,8 @@ export async function getWeather(lat: number, lon: number, name?: string): Promi
     const hours: HourForecast[] = list.map((x) => ({
       time: x.time,
       temp: Math.round(x.item.main.temp),
+      feelsLike: Math.round(x.item.main.feels_like),
+      wind: Math.round(x.item.wind?.speed ?? 0),
       description: x.item.weather[0]?.description ?? "",
       icon: x.item.weather[0]?.icon ?? "",
       pop: Math.round(x.item.pop * 100),
