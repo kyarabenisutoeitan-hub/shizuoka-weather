@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 // 月のカレンダー。予報がある日だけ押せて、押すとその日の予報に切りかわる
 import type { DayForecast } from "@/lib/types";
@@ -105,7 +105,7 @@ export default function Calendar({ days, today, selected, onSelect }: Props) {
             >
               <span>{day}</span>
               <span aria-hidden="true">{weatherEmoji(f.icon)}</span>
-              {isToday && <span className="text-xs">今日</span>}
+              {isToday && <span className="text-base">今日</span>}
             </button>
           );
         })}
