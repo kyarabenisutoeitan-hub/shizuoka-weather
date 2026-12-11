@@ -31,7 +31,8 @@ type OwmForecast = { list: OwmForecastItem[]; city: { name: string; timezone: nu
 type OwmPlace = { name: string; local_names?: Record<string, string>; lat: number; lon: number };
 
 function apiKey(): string {
-  const key = process.env.OPENWEATHER_API_KEY;
+  // 登録のときに前後へ改行や空白が入ることがあるので取りのぞく
+  const key = process.env.OPENWEATHER_API_KEY?.trim();
   if (!key) {
     throw new WeatherError("API キーが設定されていません（OPENWEATHER_API_KEY）", 500);
   }
